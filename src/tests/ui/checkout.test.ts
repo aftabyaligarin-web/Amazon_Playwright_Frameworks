@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 import { TestLogger } from '../../utils/logger';
 import { config } from '../../utils/config';
 
