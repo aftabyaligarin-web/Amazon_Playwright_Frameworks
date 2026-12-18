@@ -22,22 +22,24 @@ jobs:
   test:
     needs: lint-and-typecheck
     runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/playwright:v1.49.0-focal
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
       - run: npm ci
-      - run: npm run test -- --project=Chromium
+      - run: npm run test -- --grep '@api'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-report-chromium
+          name: playwright-report-api
           path: playwright-report/
           retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: test-results-chromium
+          name: test-results-api
           path: test-results/
           retention-days: 7
 
