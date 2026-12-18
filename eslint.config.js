@@ -7,11 +7,8 @@ module.exports = [
     files: ['**/*.ts'],
     languageOptions: {
       parser: tsParser,
-      parserOptions: {
-        ecmaVersion: 2022,
-        sourceType: 'module',
-        project: './tsconfig.json',
-      },
+      ecmaVersion: 2022,
+      sourceType: 'module',
     },
     plugins: {
       '@typescript-eslint': tsPlugin,
@@ -27,6 +24,14 @@ module.exports = [
   },
   prettierConfig,
   {
-    ignores: ['dist/', 'node_modules/', 'allure-results/', 'allure-report/', 'playwright-report/', 'test-results/', 'logs/'],
-  }
+    ignores: [
+      'dist/',
+      'node_modules/',
+      'allure-results/',
+      'allure-report/',
+      'playwright-report/',
+      'test-results/',
+      'logs/',
+    ],
+  },
 ];
