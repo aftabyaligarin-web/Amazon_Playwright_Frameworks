@@ -51,9 +51,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
       - run: npm ci
-      - run: npm run allure:generate
+      - run: npm install -g allure-commandline --save-dev || true
+      - run: npm run allure:generate || true
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: allure-report
           path: allure-report/
