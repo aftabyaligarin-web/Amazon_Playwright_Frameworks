@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  amazon-tests:
+    build: .
+    environment:
+      - BASE_URL=https://www.amazon.in
+      - HEADLESS=true
+      - CI=true
+    volumes:
+      - ./test-results:/app/test-results
+      - ./playwright-report:/app/playwright-report
+      - ./allure-results:/app/allure-results
+      - ./logs:/app/logs
+    networks:
+      - amazon-network
+
+networks:
+  amazon-network:
+    driver: bridge
