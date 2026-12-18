@@ -22,18 +22,11 @@ jobs:
   test:
     needs: lint-and-typecheck
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [Chromium]
+    container:
+      image: mcr.microsoft.com/playwright:v1.49.0-focal
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
       - run: npm ci
-      - run: ./node_modules/.bin/playwright install chromium
       - run: npm run test -- --project=Chromium
       - uses: actions/upload-artifact@v4
         if: always()
