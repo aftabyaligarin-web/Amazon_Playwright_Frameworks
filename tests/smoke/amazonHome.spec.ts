@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import * as http from 'http';
 
 const HOME_HTML =
-  '<input id="twotabsearchtextbox" placeholder="Search Amazon"><button id="nav-search-submit-button">Search</button>';
+  '<form action="/s?" method="GET"><input id="twotabsearchtextbox" name="k" placeholder="Search Amazon"><button id="nav-search-submit-button" type="submit">Search</button></form>';
 
 const SEARCH_HTML =
   '<div data-component-type="s-search-result"><h2 a><span>iPhone 15 result 1</span></h2 a></div>';
