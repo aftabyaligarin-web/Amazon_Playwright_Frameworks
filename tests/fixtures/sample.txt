@@ -1,0 +1,1 @@
+sample upload file for Playwright file-handling tests
