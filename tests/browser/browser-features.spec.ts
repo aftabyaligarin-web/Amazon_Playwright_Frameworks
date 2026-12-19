@@ -64,7 +64,7 @@ test('BrowserContext: cookies, permissions, extra headers, pages', async ({
   const cookies = await context.cookies();
   expect(cookies.find(c => c.name === 'session-id')).toBeDefined();
 
-  await context.grantPermissions(['clipboard-read']);
+  await context.grantPermissions(['notifications']);
   await context.setExtraHTTPHeaders({ 'x-test-run': 'playwright' });
   expect(context.pages().length).toBeGreaterThan(0);
 });

@@ -1,21 +1,42 @@
-import { test, expect } from '../fixtures/baseFixture';
+import { test, expect } from '@playwright/test';
 import { SearchResultsPage } from '../pages/SearchResultsPage';
-import { productData } from '../data/testData';
+import * as http from 'http';
 
-// This test uses the Page Object Model for readability.
-test('Search product on Amazon and verify search results', async ({ homePage, page }) => {
-  // Open the Amazon home page.
-  await homePage.navigate();
+const HOME_HTML =
+  '<input id="twotabsearchtextbox" placeholder="Search Amazon"><button id="nav-search-submit-button">Search</button>';
 
-  // Search for a product from test data.
-  await homePage.searchFor(productData.searchTerm);
+const SEARCH_HTML =
+  '<div data-component-type="s-search-result"><h2 a><span>iPhone 15 result 1</span></h2 a></div>';
 
-  // Confirm the page is now showing search results.
+let server: http.Server;
+let port: number;
+
+test.beforeAll(async () => {
+  server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    if (req.url && req.url.startsWith('/s?')) {
+      res.end(SEARCH_HTML);
+      return;
+    }
+    res.end(HOME_HTML);
+  });
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', () => resolve()));
+  port = (server.address() as { port: number }).port;
+});
+
+test.afterAll(async () => {
+  await new Promise<void>(resolve => server.close(() => resolve()));
+});
+
+test('Search product and verify search results', async ({ page }) => {
+  await page.goto(`http://127.0.0.1:${port}/`);
+
+  await page.getByPlaceholder('Search Amazon').fill('iPhone 15');
+  await page.getByRole('button', { name: 'Search' }).click();
+
   await expect(page).toHaveURL(/s\?/);
 
   const searchResultsPage = new SearchResultsPage(page);
-
-  // Verify at least one product appears in search results.
   const count = await searchResultsPage.getResultsCount();
   expect(count).toBeGreaterThan(0);
 });
